@@ -1,0 +1,294 @@
+name: Daily Animated Profile
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate Contribution Snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake-light.svg
+            assets/snake-dark.svg?palette=github-dark
+
+      - name: Build Daily Animated SVGs & Rotate Theme
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          import re
+          import urllib.request
+          from collections import Counter
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          # 7 Daily Palettes: (Name, Primary, Secondary, Accent)
+          PALETTES = [
+              ("Electric Cobalt", "3B82F6", "8B5CF6", "38BDF8"),  # Mon
+              ("Gemini Aura",     "4285F4", "9B72CB", "D96570"),  # Tue
+              ("Arctic Cyan",     "0284C7", "06B6D4", "38BDF8"),  # Wed
+              ("Neon Amethyst",   "7C3AED", "A855F7", "E879F9"),  # Thu
+              ("Sunset Coral",    "EA580C", "F43F5E", "FB923C"),  # Fri
+              ("Indigo Rose",     "4F46E5", "EC4899", "818CF8"),  # Sat
+              ("Royal Azure",     "2563EB", "6366F1", "60A5FA"),  # Sun
+          ]
+
+          theme_name, c1, c2, c3 = PALETTES[datetime.now(timezone.utc).weekday()]
+          assets = Path("assets")
+          assets.mkdir(exist_ok=True)
+
+          # ---------- 1. Fetch Live GitHub Stats via Official API ----------
+          user = os.environ.get("GH_USER", "Kartavyajoshi")
+          token = os.environ.get("GITHUB_TOKEN", "")
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "profile-builder",
+          }
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          def gh_get(url):
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  return json.loads(resp.read().decode("utf-8"))
+
+          pub_repos, followers, stars, forks = 6, 0, 11, 0
+          top_langs = [("Python", 75), ("TypeScript", 15), ("HTML", 10)]
+          try:
+              u_data = gh_get(f"https://api.github.com/users/{user}")
+              r_data = gh_get(f"https://api.github.com/users/{user}/repos?per_page=100&type=owner")
+              pub_repos = u_data.get("public_repos", pub_repos)
+              followers = u_data.get("followers", followers)
+              stars = sum(r.get("stargazers_count", 0) for r in r_data)
+              forks = sum(r.get("forks_count", 0) for r in r_data)
+              lang_counts = Counter(r.get("language") for r in r_data if r.get("language"))
+              total = sum(lang_counts.values())
+              if total > 0:
+                  top_langs = [(k, round(v * 100 / total)) for k, v in lang_counts.most_common(4)]
+          except Exception as exc:
+              print(f"API fallback used: {exc}")
+
+          # ---------- 2. Animated Hero Banner (assets/hero.svg) ----------
+          hero_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="100%" role="img" aria-label="Kartavya Joshi">
+            <defs>
+              <linearGradient id="accentFlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#{c1}">
+                  <animate attributeName="stop-color" values="#{c1};#{c2};#{c3};#{c1}" dur="8s" repeatCount="indefinite" />
+                </stop>
+                <stop offset="50%" stop-color="#{c2}">
+                  <animate attributeName="stop-color" values="#{c2};#{c3};#{c1};#{c2}" dur="8s" repeatCount="indefinite" />
+                </stop>
+                <stop offset="100%" stop-color="#{c3}">
+                  <animate attributeName="stop-color" values="#{c3};#{c1};#{c2};#{c3}" dur="8s" repeatCount="indefinite" />
+                </stop>
+              </linearGradient>
+              <linearGradient id="cardStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#{c1}" stop-opacity="0.55" />
+                <stop offset="50%" stop-color="#{c2}" stop-opacity="0.4" />
+                <stop offset="100%" stop-color="#{c3}" stop-opacity="0.55" />
+              </linearGradient>
+              <filter id="blurMesh" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="52" />
+              </filter>
+              <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1" fill="#{c3}" opacity="0.14" />
+              </pattern>
+              <clipPath id="clipHero"><rect x="2" y="2" width="896" height="246" rx="18" /></clipPath>
+            </defs>
+            <style>
+              .name {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 46px; font-weight: 700; letter-spacing: -0.7px; fill: #F8FAFC; }}
+              .line {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; font-weight: 500; fill: #{c3}; opacity: 0; }}
+              .meta {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.7px; fill: #94A3B8; }}
+              .o1 {{ animation: d1 10s ease-in-out infinite alternate; }}
+              .o2 {{ animation: d2 12s ease-in-out infinite alternate; }}
+              .o3 {{ animation: d3 9s ease-in-out infinite alternate; }}
+              .l1 {{ animation: cyc 16s ease-in-out 0s infinite; }}
+              .l2 {{ animation: cyc 16s ease-in-out 4s infinite; }}
+              .l3 {{ animation: cyc 16s ease-in-out 8s infinite; }}
+              .l4 {{ animation: cyc 16s ease-in-out 12s infinite; }}
+              @keyframes d1 {{ from {{ transform: translate(0,0); opacity: .24; }} to {{ transform: translate(45px,18px); opacity: .36; }} }}
+              @keyframes d2 {{ from {{ transform: translate(0,0); opacity: .20; }} to {{ transform: translate(-38px,-14px); opacity: .32; }} }}
+              @keyframes d3 {{ from {{ transform: translate(0,0); opacity: .22; }} to {{ transform: translate(-42px,18px); opacity: .34; }} }}
+              @keyframes cyc {{
+                0% {{ opacity: 0; transform: translateY(6px); }}
+                6% {{ opacity: 1; transform: translateY(0); }}
+                20% {{ opacity: 1; transform: translateY(0); }}
+                25% {{ opacity: 0; transform: translateY(-6px); }}
+                100% {{ opacity: 0; transform: translateY(-6px); }}
+              }}
+            </style>
+            <rect x="2" y="2" width="896" height="246" rx="18" fill="#0B1120" />
+            <g clip-path="url(#clipHero)">
+              <rect x="2" y="2" width="896" height="246" fill="url(#dots)" />
+              <ellipse class="o1" cx="170" cy="45" rx="200" ry="110" fill="#{c1}" filter="url(#blurMesh)" />
+              <ellipse class="o2" cx="460" cy="220" rx="230" ry="100" fill="#{c2}" filter="url(#blurMesh)" />
+              <ellipse class="o3" cx="760" cy="55" rx="190" ry="105" fill="#{c3}" filter="url(#blurMesh)" />
+            </g>
+            <rect x="2" y="2" width="896" height="246" rx="18" fill="none" stroke="url(#cardStroke)" stroke-width="1.5" />
+
+            <!-- Top Status Row -->
+            <circle cx="34" cy="30" r="4.2" fill="#{c3}">
+              <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite" />
+            </circle>
+            <text x="48" y="34" class="meta">CYBERSECURITY  •  WEB APPSEC  •  OT/ICS</text>
+            <text x="866" y="34" text-anchor="end" class="meta">TODAY'S THEME: {theme_name.upper()}</text>
+
+            <!-- Center Title & Animated Bar -->
+            <text x="450" y="112" text-anchor="middle" class="name">Kartavya Joshi</text>
+            <rect x="290" y="133" width="320" height="2.5" rx="1.25" fill="url(#accentFlow)" />
+
+            <!-- Cycling Lines -->
+            <text x="450" y="172" text-anchor="middle" class="line l1">Breaking web apps & hunting business logic bugs</text>
+            <text x="450" y="172" text-anchor="middle" class="line l2">Building offline security tools in Python & TypeScript</text>
+            <text x="450" y="172" text-anchor="middle" class="line l3">Working on AI pentesting & passive OT/ICS security</text>
+            <text x="450" y="172" text-anchor="middle" class="line l4">M.Tech Cybersecurity @ NFSU  •  TryHackMe Top 1%</text>
+
+            <!-- Footer Row -->
+            <text x="450" y="216" text-anchor="middle" class="meta">ISC² CC   ·   GATE CS/IT   ·   B.TECH CSE 9.61 CPI   ·   CTFs & BUG BOUNTIES</text>
+          </svg>'''
+          (assets / "hero.svg").write_text(hero_svg, encoding="utf-8")
+
+          # ---------- 3. Animated Terminal Ticker (assets/cli-ticker.svg) ----------
+          cli_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 56" width="100%" role="img" aria-label="CLI Commands">
+            <style>
+              .prompt {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; font-weight: 700; fill: #{c3}; }}
+              .cmd {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; fill: #E2E8F0; opacity: 0; }}
+              .c1 {{ animation: c 16s ease-in-out 0s infinite; }}
+              .c2 {{ animation: c 16s ease-in-out 4s infinite; }}
+              .c3 {{ animation: c 16s ease-in-out 8s infinite; }}
+              .c4 {{ animation: c 16s ease-in-out 12s infinite; }}
+              @keyframes c {{
+                0% {{ opacity: 0; }}
+                6% {{ opacity: 1; }}
+                20% {{ opacity: 1; }}
+                25% {{ opacity: 0; }}
+                100% {{ opacity: 0; }}
+              }}
+            </style>
+            <rect x="1.5" y="1.5" width="897" height="53" rx="12" fill="#0B1120" stroke="#{c1}" stroke-opacity="0.45" stroke-width="1.5" />
+            <circle cx="24" cy="28" r="4.5" fill="#{c1}" />
+            <circle cx="40" cy="28" r="4.5" fill="#{c2}" />
+            <circle cx="56" cy="28" r="4.5" fill="#{c3}" />
+            <text x="78" y="33" class="prompt">kartavya@sec:~$</text>
+            <text x="214" y="33" class="cmd c1">nuclei -l targets.txt -severity medium,high,critical</text>
+            <text x="214" y="33" class="cmd c2">ffuf -u https://target.local/FUZZ -w wordlist.txt -mc 200</text>
+            <text x="214" y="33" class="cmd c3">python3 winsecure.py --offline --export html</text>
+            <text x="214" y="33" class="cmd c4">tshark -r capture.pcap -Y "modbus || http"</text>
+            <rect x="862" y="20" width="8" height="16" rx="1.5" fill="#{c3}">
+              <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
+            </rect>
+          </svg>'''
+          (assets / "cli-ticker.svg").write_text(cli_svg, encoding="utf-8")
+
+          # ---------- 4. Live GitHub Stats & Animated Language Bars (assets/stats.svg) ----------
+          bar_colors = [c1, c2, c3, "94A3B8"]
+          lang_bars = []
+          for idx, (lname, pct) in enumerate(top_langs[:4]):
+              y = 58 + idx * 33
+              bar_w = max(14, int(350 * pct / 100))
+              col = bar_colors[idx % len(bar_colors)]
+              lang_bars.append(f'''
+                <text x="480" y="{y}" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600">{lname}</text>
+                <text x="862" y="{y}" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">{pct}%</text>
+                <rect x="480" y="{y + 7}" width="382" height="7" rx="3.5" fill="#1E293B" />
+                <rect x="480" y="{y + 7}" width="{bar_w}" height="7" rx="3.5" fill="#{col}">
+                  <animate attributeName="width" from="0" to="{bar_w}" dur="1.2s" fill="freeze" />
+                </rect>''')
+
+          stats_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="100%" role="img" aria-label="GitHub Stats">
+            <rect x="1.5" y="1.5" width="897" height="197" rx="16" fill="#0B1120" stroke="#1E293B" stroke-width="1.5" />
+            <line x1="450" y1="22" x2="450" y2="178" stroke="#1E293B" stroke-width="1" />
+
+            <!-- Left Panel: Stats -->
+            <text x="32" y="34" fill="#{c3}" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">GITHUB SNAPSHOT</text>
+
+            <rect x="32" y="50" width="185" height="58" rx="10" fill="#111C33" stroke="#{c1}" stroke-opacity="0.35" />
+            <text x="48" y="71" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="11">Public Repos</text>
+            <text x="48" y="96" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">{pub_repos}</text>
+
+            <rect x="232" y="50" width="185" height="58" rx="10" fill="#111C33" stroke="#{c2}" stroke-opacity="0.35" />
+            <text x="248" y="71" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="11">Total Stars</text>
+            <text x="248" y="96" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">{stars}</text>
+
+            <rect x="32" y="120" width="185" height="58" rx="10" fill="#111C33" stroke="#{c3}" stroke-opacity="0.35" />
+            <text x="48" y="141" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="11">Followers</text>
+            <text x="48" y="166" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">{followers}</text>
+
+            <rect x="232" y="120" width="185" height="58" rx="10" fill="#111C33" stroke="#{c1}" stroke-opacity="0.35" />
+            <text x="248" y="141" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="11">Total Forks</text>
+            <text x="248" y="166" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">{forks}</text>
+
+            <!-- Right Panel: Top Languages -->
+            <text x="480" y="34" fill="#{c3}" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">TOP LANGUAGES</text>
+            {"".join(lang_bars)}
+          </svg>'''
+          (assets / "stats.svg").write_text(stats_svg, encoding="utf-8")
+
+          # ---------- 5. Animated Dual-Wave Footer (assets/footer.svg) ----------
+          footer_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 95" width="100%" role="img" aria-label="Animated Wave Footer">
+            <defs>
+              <linearGradient id="wGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#{c1}" />
+                <stop offset="50%" stop-color="#{c2}" />
+                <stop offset="100%" stop-color="#{c3}" />
+              </linearGradient>
+              <clipPath id="clipFoot"><rect x="0" y="0" width="900" height="95" rx="12" /></clipPath>
+            </defs>
+            <g clip-path="url(#clipFoot)">
+              <path fill="url(#wGrad)" opacity="0.35" d="M0,48 C150,78 300,18 450,48 C600,78 750,18 900,48 C1050,78 1200,18 1350,48 C1500,78 1650,18 1800,48 L1800,95 L0,95 Z">
+                <animateTransform attributeName="transform" type="translate" from="0 0" to="-900 0" dur="9s" repeatCount="indefinite" />
+              </path>
+              <path fill="url(#wGrad)" opacity="0.7" d="M0,58 C150,28 300,88 450,58 C600,28 750,88 900,58 C1050,28 1200,88 1350,58 C1500,28 1650,88 1800,58 L1800,95 L0,95 Z">
+                <animateTransform attributeName="transform" type="translate" from="-900 0" to="0 0" dur="7s" repeatCount="indefinite" />
+              </path>
+            </g>
+          </svg>'''
+          (assets / "footer.svg").write_text(footer_svg, encoding="utf-8")
+
+          # ---------- 6. Recolor Snake SVGs to Today's Theme (Zero Green) ----------
+          for fname, is_dark in [("snake-dark.svg", True), ("snake-light.svg", False)]:
+              spath = assets / fname
+              if spath.exists():
+                  s = spath.read_text(encoding="utf-8")
+                  s = re.sub(r"--cs:[^;]+;", f"--cs:#{c2};", s)
+                  s = re.sub(r"--c1:[^;]+;", f"--c1:#{'1e293b' if is_dark else 'dbeafe'};", s)
+                  s = re.sub(r"--c2:[^;]+;", f"--c2:#{c1};", s)
+                  s = re.sub(r"--c3:[^;]+;", f"--c3:#{c2};", s)
+                  s = re.sub(r"--c4:[^;]+;", f"--c4:#{c3};", s)
+                  spath.write_text(s, encoding="utf-8")
+
+          # ---------- 7. Rotate Badge Colors inside README.md ----------
+          readme = Path("README.md")
+          if readme.exists():
+              txt = readme.read_text(encoding="utf-8")
+              current = next((p for p in PALETTES if p[1] in txt), None)
+              target = (theme_name, c1, c2, c3)
+              if current and current != target:
+                  for i, old in enumerate(current[1:]):
+                      txt = txt.replace(old, f"__COLOR_{i}__")
+                  for i, new in enumerate(target[1:]):
+                      txt = txt.replace(f"__COLOR_{i}__", new)
+                  readme.write_text(txt, encoding="utf-8")
+          print(f"Built animated profile with theme: {theme_name} (#{c1}, #{c2}, #{c3})")
+          EOF
+
+      - name: Commit & Push Updated Assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/
+          git diff --cached --quiet || (git commit -m "style: update daily animated profile" && git push)

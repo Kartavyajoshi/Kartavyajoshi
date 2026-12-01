@@ -111,8 +111,6 @@ flowchart TD
 | **[Secura-Vault](https://github.com/Kartavyajoshi/Secura-Vault)** | `Python` · `MIT` | Public | Hardware-bound local password manager with encryption and anti-forensic checks. |
 | **[MALWARE-ANALYZER](https://github.com/Kartavyajoshi/MALWARE-ANALYZER)** | `Python` · `MIT` | Public | CLI tool for safe static file triage, header/entropy checks, and IOC extraction. |
 | **[Smart_Library_Management_System](https://github.com/Kartavyajoshi/Smart_Library_Management_System)** | `HTML` · `MIT` | Public | Simple web app for searching books and tracking library inventory. |
-| **`Heuresis-AI-pentest`** | `TypeScript` · `MIT` | Private | Building an AI-assisted pentesting workflow for faster web and security testing. |
-| **`Mayastra`** | `Python` · `Apache 2.0` | Private | Ongoing research and security engineering build. |
 
 ---
 

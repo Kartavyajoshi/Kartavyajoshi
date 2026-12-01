@@ -1,8 +1,7 @@
 <!-- SELF-HOSTED ANIMATED HERO BANNER (AUTO-COLORED DAILY) -->
 <p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Kartavya Joshi" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:4285F4,100:9B72CB&height=240§ion=header&text=Kartavya%20Joshi&fontSize=44&fontColor=F8FAFC&animation=twinkling&fontAlignY=30&desc=Cybersecurity%20%7C%20Web%20AppSec%20%7C%20OT%2FICS%20%7C%20Security%20Tooling&descAlignY=55&descSize=16&descColor=E2E8F0" width="100%" alt="Kartavya Joshi" />
 </p>
-
 <!-- LINKS -->
 <p align="center">
   <a href="https://in.linkedin.com/in/kartavyajoshi"><img src="https://img.shields.io/badge/LinkedIn-Connect-4285F4?style=for-the-badge&labelColor=1E293B" alt="LinkedIn" /></a>

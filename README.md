@@ -5,19 +5,19 @@
 
 <!-- LINKS -->
 <p align="center">
-  <a href="https://in.linkedin.com/in/kartavyajoshi"><img src="https://img.shields.io/badge/LinkedIn-Connect-4285F4?style=for-the-badge&labelColor=1E293B" alt="LinkedIn" /></a>
-  <a href="https://kartavyajoshi.github.io/WINSECURE/"><img src="https://img.shields.io/badge/WinSecure-Live_Site-9B72CB?style=for-the-badge&labelColor=1E293B" alt="WinSecure" /></a>
-  <a href="https://tryhackme.com/p/joshi.kartavyaa"><img src="https://img.shields.io/badge/TryHackMe-Top_1%25-4285F4?style=for-the-badge&logo=tryhackme&logoColor=white&labelColor=1E293B" alt="TryHackMe" /></a>
-  <a href="mailto:joshi.kartavyaa@gmail.com"><img src="https://img.shields.io/badge/Email-Say_Hi-D96570?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1E293B" alt="Email" /></a>
+  <a href="https://in.linkedin.com/in/kartavyajoshi"><img src="https://img.shields.io/badge/LinkedIn-Connect-3B82F6?style=for-the-badge&labelColor=1E293B" alt="LinkedIn" /></a>
+  <a href="https://kartavyajoshi.github.io/WINSECURE/"><img src="https://img.shields.io/badge/WinSecure-Live_Site-8B5CF6?style=for-the-badge&labelColor=1E293B" alt="WinSecure" /></a>
+  <a href="https://tryhackme.com/p/joshi.kartavyaa"><img src="https://img.shields.io/badge/TryHackMe-Top_1%25-3B82F6?style=for-the-badge&logo=tryhackme&logoColor=white&labelColor=1E293B" alt="TryHackMe" /></a>
+  <a href="mailto:joshi.kartavyaa@gmail.com"><img src="https://img.shields.io/badge/Email-Say_Hi-38BDF8?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1E293B" alt="Email" /></a>
 </p>
 
 <!-- QUICK CREDENTIALS -->
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Kartavyajoshi&label=VIEWS&color=9B72CB&style=flat-square" alt="Profile Views" />
-  <img src="https://img.shields.io/badge/ISC2-CC-4285F4?style=flat-square&labelColor=1E293B" alt="ISC2 CC" />
-  <img src="https://img.shields.io/badge/GATE-CS%2FIT-9B72CB?style=flat-square&labelColor=1E293B" alt="GATE Qualified" />
-  <img src="https://img.shields.io/badge/Google-Cybersecurity-D96570?style=flat-square&labelColor=1E293B" alt="Google Cybersecurity" />
-  <img src="https://img.shields.io/badge/EC--Council-EHE-4285F4?style=flat-square&labelColor=1E293B" alt="EC-Council EHE" />
+  <img src="https://komarev.com/ghpvc/?username=Kartavyajoshi&label=VIEWS&color=8B5CF6&style=flat-square" alt="Profile Views" />
+  <img src="https://img.shields.io/badge/ISC2-CC-3B82F6?style=flat-square&labelColor=1E293B" alt="ISC2 CC" />
+  <img src="https://img.shields.io/badge/GATE-CS%2FIT-8B5CF6?style=flat-square&labelColor=1E293B" alt="GATE Qualified" />
+  <img src="https://img.shields.io/badge/Google-Cybersecurity-38BDF8?style=flat-square&labelColor=1E293B" alt="Google Cybersecurity" />
+  <img src="https://img.shields.io/badge/EC--Council-EHE-3B82F6?style=flat-square&labelColor=1E293B" alt="EC-Council EHE" />
 </p>
 
 ---
@@ -55,18 +55,43 @@ Most of my time goes into testing web applications, figuring out how systems bre
   </tr>
 </table>
 
-### How I Approach OT Security
+## My Motivation
 
-You can't throw an aggressive port scanner at a live PLC or reboot industrial hardware mid-shift. Securing OT means watching protocol traffic passively on the wire so rogue commands get flagged without touching the physical process:
+I'm driven by curiosity, the desire to solve difficult problems, and the constant challenge of learning something new. I enjoy exploring how things work, questioning what others overlook, and pushing myself beyond what I already know.
+
+For me, cybersecurity is more than a technical field — it's a mindset built around curiosity, persistence, creativity, and continuous improvement. I want to keep challenging myself, building meaningful things, and turning what I learn into something real.
 
 ```mermaid
-flowchart LR
-    HMI["HMI / Web SCADA"] -->|Modbus / OPC UA| TAP{"Passive OT Tap"}
-    TAP -->|Validated Traffic| PLC["PLC Controller - ABB AC500"]
-    TAP -.->|Rogue Write Caught| ALERT["Alert Logged - No Trip"]
-    PLC -->|24V Control I/O| HW(["Field Hardware"])
-    PLC -.->|Live Telemetry| HMI
+flowchart TD
+    A["My Motivation"] --> B["Curiosity"]
+    A --> C["Challenge"]
+    A --> D["Growth"]
+    A --> E["Purpose"]
+
+    B --> B1["Explore the Unknown"]
+    B --> B2["Ask Questions"]
+
+    C --> C1["Solve Difficult Problems"]
+    C --> C2["Think Differently"]
+
+    D --> D1["Learn Every Day"]
+    D --> D2["Push My Limits"]
+
+    E --> E1["Build Meaningful Things"]
+    E --> E2["Make an Impact"]
+
+    B1 --> F["Keep Exploring"]
+    B2 --> F
+    C1 --> F
+    C2 --> F
+    D1 --> F
+    D2 --> F
+    E1 --> F
+    E2 --> F
+
+    F --> G["Never Stop Improving"]
 ```
+
 
 ---
 
@@ -87,6 +112,8 @@ flowchart LR
 | **[Secura-Vault](https://github.com/Kartavyajoshi/Secura-Vault)** | `Python` · `MIT` | Public | Hardware-bound local password manager with encryption and anti-forensic checks. |
 | **[MALWARE-ANALYZER](https://github.com/Kartavyajoshi/MALWARE-ANALYZER)** | `Python` · `MIT` | Public | CLI tool for safe static file triage, header/entropy checks, and IOC extraction. |
 | **[Smart_Library_Management_System](https://github.com/Kartavyajoshi/Smart_Library_Management_System)** | `HTML` · `MIT` | Public | Simple web app for searching books and tracking library inventory. |
+| **`Heuresis-AI-pentest`** | `TypeScript` · `MIT` | Private | Building an AI-assisted pentesting workflow for faster web and security testing. |
+| **`Mayastra`** | `Python` · `Apache 2.0` | Private | Ongoing research and security engineering build. |
 
 ---
 

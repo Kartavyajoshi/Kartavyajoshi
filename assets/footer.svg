@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 95" width="100%" role="img" aria-label="Animated Wave Footer">
+  <defs>
+    <linearGradient id="wGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285F4" />
+      <stop offset="50%" stop-color="#9B72CB" />
+      <stop offset="100%" stop-color="#D96570" />
+    </linearGradient>
+    <clipPath id="clipFoot"><rect x="0" y="0" width="900" height="95" rx="12" /></clipPath>
+  </defs>
+  <g clip-path="url(#clipFoot)">
+    <path fill="url(#wGrad)" opacity="0.35" d="M0,48 C150,78 300,18 450,48 C600,78 750,18 900,48 C1050,78 1200,18 1350,48 C1500,78 1650,18 1800,48 L1800,95 L0,95 Z">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-900 0" dur="9s" repeatCount="indefinite" />
+    </path>
+    <path fill="url(#wGrad)" opacity="0.7" d="M0,58 C150,28 300,88 450,58 C600,28 750,88 900,58 C1050,28 1200,88 1350,58 C1500,28 1650,88 1800,58 L1800,95 L0,95 Z">
+      <animateTransform attributeName="transform" type="translate" from="-900 0" to="0 0" dur="7s" repeatCount="indefinite" />
+    </path>
+  </g>
+</svg>

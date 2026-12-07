@@ -3,43 +3,43 @@
   <line x1="450" y1="22" x2="450" y2="178" stroke="#1E293B" stroke-width="1" />
 
   <!-- Left Panel: Stats -->
-  <text x="32" y="34" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">GITHUB SNAPSHOT</text>
+  <text x="32" y="34" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">GITHUB SNAPSHOT</text>
 
-  <rect x="32" y="50" width="185" height="58" rx="10" fill="#111C33" stroke="#2563EB" stroke-opacity="0.35" />
+  <rect x="32" y="50" width="185" height="58" rx="10" fill="#111C33" stroke="#3B82F6" stroke-opacity="0.35" />
   <text x="48" y="71" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="11">Public Repos</text>
   <text x="48" y="96" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">9</text>
 
-  <rect x="232" y="50" width="185" height="58" rx="10" fill="#111C33" stroke="#6366F1" stroke-opacity="0.35" />
+  <rect x="232" y="50" width="185" height="58" rx="10" fill="#111C33" stroke="#8B5CF6" stroke-opacity="0.35" />
   <text x="248" y="71" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="11">Total Stars</text>
   <text x="248" y="96" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">18</text>
 
-  <rect x="32" y="120" width="185" height="58" rx="10" fill="#111C33" stroke="#60A5FA" stroke-opacity="0.35" />
+  <rect x="32" y="120" width="185" height="58" rx="10" fill="#111C33" stroke="#38BDF8" stroke-opacity="0.35" />
   <text x="48" y="141" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="11">Followers</text>
-  <text x="48" y="166" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">5</text>
+  <text x="48" y="166" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">6</text>
 
-  <rect x="232" y="120" width="185" height="58" rx="10" fill="#111C33" stroke="#2563EB" stroke-opacity="0.35" />
+  <rect x="232" y="120" width="185" height="58" rx="10" fill="#111C33" stroke="#3B82F6" stroke-opacity="0.35" />
   <text x="248" y="141" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="11">Total Forks</text>
   <text x="248" y="166" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">0</text>
 
   <!-- Right Panel: Top Languages -->
-  <text x="480" y="34" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">TOP LANGUAGES</text>
+  <text x="480" y="34" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">TOP LANGUAGES</text>
   
       <text x="480" y="58" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600">Python</text>
       <text x="862" y="58" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">62%</text>
       <rect x="480" y="65" width="382" height="7" rx="3.5" fill="#1E293B" />
-      <rect x="480" y="65" width="217" height="7" rx="3.5" fill="#2563EB">
+      <rect x="480" y="65" width="217" height="7" rx="3.5" fill="#3B82F6">
         <animate attributeName="width" from="0" to="217" dur="1.2s" fill="freeze" />
       </rect>
       <text x="480" y="91" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600">Rust</text>
       <text x="862" y="91" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">12%</text>
       <rect x="480" y="98" width="382" height="7" rx="3.5" fill="#1E293B" />
-      <rect x="480" y="98" width="42" height="7" rx="3.5" fill="#6366F1">
+      <rect x="480" y="98" width="42" height="7" rx="3.5" fill="#8B5CF6">
         <animate attributeName="width" from="0" to="42" dur="1.2s" fill="freeze" />
       </rect>
       <text x="480" y="124" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600">CSS</text>
       <text x="862" y="124" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11.5">12%</text>
       <rect x="480" y="131" width="382" height="7" rx="3.5" fill="#1E293B" />
-      <rect x="480" y="131" width="42" height="7" rx="3.5" fill="#60A5FA">
+      <rect x="480" y="131" width="42" height="7" rx="3.5" fill="#38BDF8">
         <animate attributeName="width" from="0" to="42" dur="1.2s" fill="freeze" />
       </rect>
       <text x="480" y="157" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600">HTML</text>

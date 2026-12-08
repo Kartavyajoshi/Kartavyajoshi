@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 56" width="100%" role="img" aria-label="CLI Commands">
   <style>
-    .prompt { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; font-weight: 700; fill: #38BDF8; }
+    .prompt { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; font-weight: 700; fill: #D96570; }
     .cmd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; fill: #E2E8F0; opacity: 0; }
     .c1 { animation: c 16s ease-in-out 0s infinite; }
     .c2 { animation: c 16s ease-in-out 4s infinite; }
@@ -14,16 +14,16 @@
       100% { opacity: 0; }
     }
   </style>
-  <rect x="1.5" y="1.5" width="897" height="53" rx="12" fill="#0B1120" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1.5" />
-  <circle cx="24" cy="28" r="4.5" fill="#3B82F6" />
-  <circle cx="40" cy="28" r="4.5" fill="#8B5CF6" />
-  <circle cx="56" cy="28" r="4.5" fill="#38BDF8" />
+  <rect x="1.5" y="1.5" width="897" height="53" rx="12" fill="#0B1120" stroke="#4285F4" stroke-opacity="0.45" stroke-width="1.5" />
+  <circle cx="24" cy="28" r="4.5" fill="#4285F4" />
+  <circle cx="40" cy="28" r="4.5" fill="#9B72CB" />
+  <circle cx="56" cy="28" r="4.5" fill="#D96570" />
   <text x="78" y="33" class="prompt">kartavya@sec:~$</text>
   <text x="214" y="33" class="cmd c1">nuclei -l targets.txt -severity medium,high,critical</text>
   <text x="214" y="33" class="cmd c2">ffuf -u https://target.local/FUZZ -w wordlist.txt -mc 200</text>
   <text x="214" y="33" class="cmd c3">python3 winsecure.py --offline --export html</text>
   <text x="214" y="33" class="cmd c4">tshark -r capture.pcap -Y "modbus || http"</text>
-  <rect x="862" y="20" width="8" height="16" rx="1.5" fill="#38BDF8">
+  <rect x="862" y="20" width="8" height="16" rx="1.5" fill="#D96570">
     <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
   </rect>
 </svg>

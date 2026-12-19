@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 95" width="100%" role="img" aria-label="Animated Wave Footer">
   <defs>
     <linearGradient id="wGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#EA580C" />
-      <stop offset="50%" stop-color="#F43F5E" />
-      <stop offset="100%" stop-color="#FB923C" />
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="50%" stop-color="#EC4899" />
+      <stop offset="100%" stop-color="#818CF8" />
     </linearGradient>
     <clipPath id="clipFoot"><rect x="0" y="0" width="900" height="95" rx="12" /></clipPath>
   </defs>

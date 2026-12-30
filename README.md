@@ -1,22 +1,22 @@
 <!-- SELF-HOSTED ANIMATED HERO BANNER (AUTO-COLORED DAILY) -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:4285F4,100:9B72CB&height=240§ion=header&text=Kartavya%20Joshi&fontSize=44&fontColor=F8FAFC&animation=twinkling&fontAlignY=30&desc=Cybersecurity%20%7C%20Web%20AppSec%20%7C%20OT%2FICS%20%7C%20Security%20Tooling&descAlignY=55&descSize=16&descColor=E2E8F0" width="100%" alt="Kartavya Joshi" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:0284C7,100:06B6D4&height=240§ion=header&text=Kartavya%20Joshi&fontSize=44&fontColor=F8FAFC&animation=twinkling&fontAlignY=30&desc=Cybersecurity%20%7C%20Web%20AppSec%20%7C%20OT%2FICS%20%7C%20Security%20Tooling&descAlignY=55&descSize=16&descColor=E2E8F0" width="100%" alt="Kartavya Joshi" />
 </p>
 <!-- LINKS -->
 <p align="center">
-  <a href="https://in.linkedin.com/in/kartavyajoshi"><img src="https://img.shields.io/badge/LinkedIn-Connect-4285F4?style=for-the-badge&labelColor=1E293B" alt="LinkedIn" /></a>
-  <a href="https://kartavyajoshi.github.io/WINSECURE/"><img src="https://img.shields.io/badge/WinSecure-Live_Site-9B72CB?style=for-the-badge&labelColor=1E293B" alt="WinSecure" /></a>
-  <a href="https://tryhackme.com/p/joshi.kartavyaa"><img src="https://img.shields.io/badge/TryHackMe-Top_1%25-4285F4?style=for-the-badge&logo=tryhackme&logoColor=white&labelColor=1E293B" alt="TryHackMe" /></a>
-  <a href="mailto:joshi.kartavyaa@gmail.com"><img src="https://img.shields.io/badge/Email-Say_Hi-D96570?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1E293B" alt="Email" /></a>
+  <a href="https://in.linkedin.com/in/kartavyajoshi"><img src="https://img.shields.io/badge/LinkedIn-Connect-0284C7?style=for-the-badge&labelColor=1E293B" alt="LinkedIn" /></a>
+  <a href="https://kartavyajoshi.github.io/WINSECURE/"><img src="https://img.shields.io/badge/WinSecure-Live_Site-06B6D4?style=for-the-badge&labelColor=1E293B" alt="WinSecure" /></a>
+  <a href="https://tryhackme.com/p/joshi.kartavyaa"><img src="https://img.shields.io/badge/TryHackMe-Top_1%25-0284C7?style=for-the-badge&logo=tryhackme&logoColor=white&labelColor=1E293B" alt="TryHackMe" /></a>
+  <a href="mailto:joshi.kartavyaa@gmail.com"><img src="https://img.shields.io/badge/Email-Say_Hi-38BDF8?style=for-the-badge&logo=gmail&logoColor=white&labelColor=1E293B" alt="Email" /></a>
 </p>
 
 <!-- QUICK CREDENTIALS -->
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Kartavyajoshi&label=VIEWS&color=9B72CB&style=flat-square" alt="Profile Views" />
-  <img src="https://img.shields.io/badge/ISC2-CC-4285F4?style=flat-square&labelColor=1E293B" alt="ISC2 CC" />
-  <img src="https://img.shields.io/badge/GATE-CS%2FIT-9B72CB?style=flat-square&labelColor=1E293B" alt="GATE Qualified" />
-  <img src="https://img.shields.io/badge/Google-Cybersecurity-D96570?style=flat-square&labelColor=1E293B" alt="Google Cybersecurity" />
-  <img src="https://img.shields.io/badge/EC--Council-EHE-4285F4?style=flat-square&labelColor=1E293B" alt="EC-Council EHE" />
+  <img src="https://komarev.com/ghpvc/?username=Kartavyajoshi&label=VIEWS&color=06B6D4&style=flat-square" alt="Profile Views" />
+  <img src="https://img.shields.io/badge/ISC2-CC-0284C7?style=flat-square&labelColor=1E293B" alt="ISC2 CC" />
+  <img src="https://img.shields.io/badge/GATE-CS%2FIT-06B6D4?style=flat-square&labelColor=1E293B" alt="GATE Qualified" />
+  <img src="https://img.shields.io/badge/Google-Cybersecurity-38BDF8?style=flat-square&labelColor=1E293B" alt="Google Cybersecurity" />
+  <img src="https://img.shields.io/badge/EC--Council-EHE-0284C7?style=flat-square&labelColor=1E293B" alt="EC-Council EHE" />
 </p>
 
 ---
